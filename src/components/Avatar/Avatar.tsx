@@ -63,14 +63,24 @@ function StatusIndicator({ status }: { status: Status }) {
       viewBox="0 0 16 16"
       aria-hidden="true"
     >
+      {status === 'active' || status === 'busy' ? (
+        <circle cx="8" cy="8" r="8" fill="currentColor" />
+      ) : null}
       {status === 'inactive' ? (
         // Hollow ring
         <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="3.5" />
-      ) : (
-        <circle cx="8" cy="8" r="8" fill="currentColor" />
-      )}
-      {/* Away: a bite out of the circle leaves a crescent moon. */}
-      {status === 'away' ? <circle className={styles.cutout} cx="11" cy="5" r="5.5" /> : null}
+      ) : null}
+      {/*
+        Away: a crescent moon, the r=8 circle minus a bite at (11, 5) r=5.5. Drawn as one
+        path: covering a full circle with a --color-bg bite left a thin colored line along
+        the outer edge, where the two anti-aliased edges overlapped.
+      */}
+      {status === 'away' ? (
+        <path
+          d="M8.652 0.027A8 8 0 1 0 15.973 7.348A5.5 5.5 0 1 1 8.652 0.027Z"
+          fill="currentColor"
+        />
+      ) : null}
       {/* Busy: horizontal bar (minus). */}
       {status === 'busy' ? (
         <rect className={styles.cutout} x="3.5" y="6.5" width="9" height="3" rx="1.5" />

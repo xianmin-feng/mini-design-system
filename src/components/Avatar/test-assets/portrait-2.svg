@@ -2,5 +2,5 @@
   <!-- Generic person placeholder: head and shoulders silhouette. -->
   <rect width="128" height="128" fill="#D4D4D8"/>
   <circle cx="64" cy="50" r="22" fill="#8E8E96"/>
-  <path d="M18 128c0-26 20-42 46-42s46 16 46 42z" fill="#8E8E96"/>
+  <path d="M16 128c0-29 21-51 48-51s48 22 48 51z" fill="#8E8E96"/>
 </svg>
