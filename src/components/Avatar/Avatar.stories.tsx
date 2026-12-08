@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from './Avatar';
-// Local test images (illustrated portraits), so the photo stories need no network.
+// Local test images (generic person silhouettes), so the photo stories need no network.
 import portrait1 from './test-assets/portrait-1.svg';
 import portrait2 from './test-assets/portrait-2.svg';
 
@@ -34,6 +34,69 @@ const s = {
     lineHeight: 'var(--leading-normal)',
     color: 'var(--color-text)',
   },
+  // Overview page
+  page: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--space-8)',
+    minHeight: '100vh',
+    boxSizing: 'border-box',
+    padding: 'var(--space-8)',
+    backgroundColor: 'var(--color-bg-subtle)',
+    fontFamily: 'var(--font-sans)',
+  },
+  intro: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 'var(--space-2)',
+    textAlign: 'center',
+  },
+  title: {
+    margin: 0,
+    fontSize: 'var(--text-xl)',
+    fontWeight: 'var(--weight-semibold)',
+    lineHeight: 'var(--leading-tight)',
+    color: 'var(--color-text)',
+  },
+  lead: {
+    margin: 0,
+    fontSize: 'var(--text-md)',
+    lineHeight: 'var(--leading-normal)',
+    color: 'var(--color-text-muted)',
+  },
+  section: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' },
+  heading: {
+    margin: 0,
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-xs)',
+    fontWeight: 'var(--weight-semibold)',
+    lineHeight: 'var(--leading-normal)',
+    color: 'var(--color-text-muted)',
+    textTransform: 'uppercase',
+    textAlign: 'center',
+  },
+  stage: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 'var(--space-8)',
+    borderRadius: 'var(--radius-lg)',
+    backgroundColor: 'var(--color-bg)',
+    boxShadow: 'var(--shadow-sm)',
+  },
+  rowCentered: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 'var(--space-4)',
+  },
+  rowEndCentered: {
+    display: 'flex',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    gap: 'var(--space-4)',
+  },
 } satisfies Record<string, CSSProperties>;
 
 const meta = {
@@ -50,6 +113,64 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+/**
+ * Everything on one page. The avatar at the top follows the Controls panel
+ * (size, status, src, ring); the sections below are fixed.
+ */
+export const Overview: Story = {
+  parameters: { layout: 'fullscreen' },
+  args: { src: portrait1, size: 'xl', status: 'active' },
+  render: (args) => (
+    <div style={s.page}>
+      <div style={s.intro}>
+        <h1 style={s.title}>Avatar</h1>
+        <p style={s.lead}>
+          A person's photo with an optional status indicator. Four sizes, four statuses, and
+          initials when there is no photo.
+        </p>
+      </div>
+
+      <div style={s.stage}>
+        <Avatar {...args} />
+      </div>
+
+      <div style={s.section}>
+        <p style={s.heading}>All sizes</p>
+        <div style={s.rowEndCentered}>
+          {sizes.map((size) => (
+            <div key={size} style={s.item}>
+              <Avatar name="Mia Feng" src={portrait1} size={size} status="active" />
+              <span>{size}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={s.section}>
+        <p style={s.heading}>All statuses</p>
+        <div style={s.rowCentered}>
+          {statuses.map((status) => (
+            <div key={status} style={s.item}>
+              <Avatar name="Ana Souza" src={portrait2} size="xl" status={status} />
+              <span>{status}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={s.section}>
+        <p style={s.heading}>Initials fallback</p>
+        <div style={s.rowEndCentered}>
+          <Avatar name="Mia Feng" size="sm" status="active" />
+          <Avatar name="Ana Souza" size="md" status="away" />
+          <Avatar name="Kenji Watanabe" size="lg" status="busy" />
+          <Avatar name="Priya Raman" size="xl" status="inactive" />
+        </div>
+      </div>
+    </div>
+  ),
+};
 
 export const Photo: Story = {
   args: { src: portrait1, size: 'lg' },
